@@ -1,0 +1,21 @@
+{
+  "eyeRadius": 1.0,
+  "irisRadius": 0.48,
+  "corneaRadius": 0.58,
+  "lidRadiusUpper": 1.15,
+  "lidRadiusLower": 1.14,
+  "phiCorner": 55.0,
+  "tilt": 3.0,
+  "upperOpen": 31.0,
+  "lowerOpen": 22.0,
+  "closedDrop": 3.0,
+  "upperSkew": -0.15,
+  "lowerSkew": 0.15,
+  "wPow": 0.75,
+  "upperOuter": 78.0,
+  "lowerOuter": -72.0,
+  "phiMax": 85.0,
+  "limbusDeg": 28.685402014118925,
+  "irisDepth": 0.8772684879784524,
+  "corneaCenter": 0.5516920760564583
+}
