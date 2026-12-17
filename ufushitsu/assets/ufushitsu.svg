@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <title>雨譜室</title>
+  <defs>
+    <linearGradient id="rim" x2=".65" y2="1">
+      <stop stop-color="#fff9ed"/><stop offset=".58" stop-color="#b9a78e"/><stop offset="1" stop-color="#fff3df"/>
+    </linearGradient>
+    <radialGradient id="lake" cx=".42" cy=".32" r=".7">
+      <stop stop-color="#39342e"/><stop offset=".85" stop-color="#100f0f"/>
+    </radialGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30.5" fill="url(#lake)" stroke="url(#rim)" stroke-width="3"/>
+  <circle cx="32" cy="25" r="13.4" fill="#ff4027"/>
+  <path d="M21 39C-1 42 12 48 32 48S65 42 43 39C57 44 40 44 32 44S7 44 21 39Z" fill="#fff1d9"/>
+  <path d="M18 50Q32 54 46 50Q32 60 18 50" fill="#ff5839"/>
+</svg>
