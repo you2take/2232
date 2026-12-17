@@ -1,0 +1,31 @@
+/* 2232版の上書き。色は一括変換済み。ここではロゴ・地色・書体の細部だけを合わせる。 */
+:root {
+  color-scheme: dark;
+}
+html,
+body {
+  background: #050505;
+}
+::selection {
+  background: #e81e62;
+  color: #050505;
+}
+.sidebar {
+  background: #0b0b0b;
+}
+.wordmark img {
+  max-width: 132px;
+}
+.wordmark > span {
+  font-family: "Inter", sans-serif;
+  letter-spacing: 0.2em;
+}
+@media (max-width: 767px) {
+  .wordmark img {
+    max-width: 104px;
+  }
+  .wordmark span {
+    display: block;
+    margin-left: 0;
+  }
+}
