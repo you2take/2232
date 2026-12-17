@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#151311" />
+    <title>雨譜室｜指で奏でる三つの雨</title>
+    <meta
+      name="description"
+      content="雨譜室（うふしつ）は、触れて、なぞって、雨を奏でる音の展示室。屋根、葉、窓に降る雨と、指で描いた旋律が重なります。"
+    />
+    <meta property="og:title" content="雨譜室｜指で奏でる三つの雨" />
+    <meta
+      property="og:description"
+      content="一滴に触れる。雨をなぞる。自分だけの雨音が生まれる。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:url" content="https://2232.co.jp/ufushitsu/" />
+    <meta
+      property="og:image"
+      content="https://2232.co.jp/ufushitsu/assets/rain-share.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="霧の山里と朱い太陽を逆さに映した大きなしずく"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://2232.co.jp/ufushitsu/" />
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="sound.js"></script>
+    <script defer src="dew.js"></script>
+    <script defer src="rain.js"></script>
+    <script defer src="scenery.js"></script>
+    <script defer src="water.js"></script>
+    <script defer src="exhibit.js"></script>
+    <script defer src="arrangement.js"></script>
+    <script defer src="music.js"></script>
+    <script defer src="score.js"></script>
+  </head>
+  <body data-part="0">
+    <main id="stage">
+      <button
+        id="surface"
+        aria-label="絵をなぞって雨を奏でる。Enterまたはスペースで一滴落とす"
+      >
+        <picture
+          ><source
+            media="(max-aspect-ratio: 4/5)"
+            srcset="assets/portrait.webp" />
+          <img id="poster" src="assets/roof.webp" alt="" fetchpriority="high"
+        /></picture>
+        <canvas id="water" aria-hidden="true"></canvas>
+        <canvas id="ink" aria-hidden="true"></canvas>
+      </button>
+      <div class="shade"></div>
+      <h1>雨譜室</h1>
+      <div class="signature">
+        <span lang="en">UFUSHITSU</span><b></b><span id="part">第一景</span>
+      </div>
+      <div class="verse">
+        <p id="poem">山を逆さに、雨が降る。</p>
+        <i></i>
+      </div>
+      <div id="sound-controls">
+        <button id="master" aria-pressed="true" aria-label="全音声">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M2 9h4l6-5v16l-6-5H2z" />
+            <path class="on" d="M15 8q4 4 0 8m3-11q7 7 0 14" />
+            <path class="off" d="m15 9 7 7m0-7-7 7" /></svg
+          ><span>音声 ON</span></button
+        ><button id="music" hidden aria-pressed="false">BGM OFF</button>
+      </div>
+      <a id="credit" href="https://2232.co.jp/" target="_blank" rel="noopener noreferrer" aria-label="2232（新しいタブで開く）">2232</a>
+      <button id="about" aria-haspopup="dialog" aria-label="展示ノートと音量">
+        <span>展示ノート</span
+        ><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M1 10h18M10 1v18" />
+        </svg>
+      </button>
+      <div class="instruments">
+        <button id="play" aria-pressed="false">
+          <span class="wave" aria-hidden="true"
+            ><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span
+          ><span id="play-text">雨を降らす</span>
+        </button>
+        <button
+          id="loop"
+          aria-pressed="false"
+          aria-label="指で奏でた4秒間を繰り返す"
+        >
+          <svg viewBox="0 0 32 32" width="27" height="27" aria-hidden="true">
+            <circle class="track" cx="16" cy="16" r="12" />
+            <circle
+              id="progress"
+              cx="16"
+              cy="16"
+              r="12"
+              pathLength="1"
+              stroke-dasharray="1"
+              stroke-dashoffset="1"
+            />
+            <path d="M17 12c-4-5-10 2-5 7 4 4 8-2 7-5m-3-2h4v-4" /></svg
+          ><span id="loop-text">反復</span>
+        </button>
+      </div>
+      <p id="hint">絵に触れ、なぞって奏でる</p>
+      <nav aria-label="雨の響き">
+        <button aria-pressed="true">屋根</button
+        ><button aria-pressed="false">葉</button
+        ><button aria-pressed="false">窓</button>
+      </nav>
+      <div class="sr" id="message" role="status"></div>
+      <noscript>雨を奏でるにはJavaScriptを有効にしてください。</noscript>
+    </main>
+    <dialog id="notes" aria-labelledby="note-title">
+      <form method="dialog">
+        <button aria-label="閉じる" autofocus>
+          閉じる<svg
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            aria-hidden="true"
+          >
+            <path d="M3 3l14 14M17 3 3 17" />
+          </svg>
+        </button>
+      </form>
+      <div class="folio">
+        <h2 id="note-title">雨譜室<span>うふしつ</span></h2>
+        <div>
+          <p>
+            目を閉じる。窓を打つ雨と、軒先で弾ける雨が、別々の場所から聞こえる。
+          </p>
+          <p>
+            絵に触れると一滴落ちます。長押しすると、指先にもう一つの景色が浮かびます。上へなぞれば音は高く、左から右へ弾くと、響きも耳もとを渡ります。
+          </p>
+          <p>
+            丸い矢印の「反復」を選び、最初の一音から4秒間、自由に弾いてください。繰り返す旋律に、別の雨を重ねられます。もう一度押すと消えます。
+          </p>
+          <div
+            id="samples"
+            role="group"
+            aria-label="音の標本。一滴ずつ聴き比べる"
+          >
+            <button>トタン屋根<canvas></canvas></button
+            ><button>木の葉<canvas></canvas></button
+            ><button>窓ガラス<canvas></canvas></button>
+          </div>
+          <label
+            >音量<input
+              type="range"
+              min="0"
+              max="100"
+              value="40"
+              id="volume"
+            /><output for="volume">40%</output></label
+          >
+          <p class="keys">左右キーで風景を切り替え、Escで音を止めます。</p>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
